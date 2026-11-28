@@ -1,1 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>GIFTIFY | Luxury Websites</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#e4bd70}
+html{scroll-behavior:smooth}
+body{background:#080808;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none}
+header{
+ min-height:76px;padding:15px 6%;display:flex;align-items:center;
+ justify-content:space-between;background:#090909;
+ border-bottom:1px solid #a9813b55;position:sticky;top:0;z-index:50;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+nav{display:flex;gap:22px}
+nav a{color:#ddd;font-size:13px}
+nav a:hover{color:var(--gold)}
+.gold{color:var(--gold)}
+.hero{
+ min-height:680px;position:relative;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:65px 20px;
+ overflow:hidden;background:radial-gradient(ellipse at center,#39270f,#171006 40%,#080808 78%);
+}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.tag{letter-spacing:4px;font-size:11px;color:var(--gold);margin-bottom:25px}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.12}
+h1 span{color:var(--gold);text-shadow:0 0 25px #d6ad6070}
+.hero p{max-width:600px;margin:25px auto;color:#ccc;line-height:1.8}
+.btn{
+ display:inline-block;background:linear-gradient(135deg,#f5d995,#b88b3d);
+ color:#090909;padding:15px 25px;border-radius:6px;font-weight:bold;
+ margin:7px;box-shadow:0 8px 25px #d6ad6030;transition:.3s;
+}
+.btn:hover{transform:translateY(-5px);box-shadow:0 12px 35px #d6ad6070}
+.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.gift-stage{height:200px;display:flex;justify-content:center;align-items:center;perspective:800px}
+.gift{width:125px;height:110px;position:relative;transform-style:preserve-3d;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 25px 25px #d6ad6050)}
+.gift-box{position:absolute;width:125px;height:85px;bottom:0;background:linear-gradient(135deg,#d6ad60,#704713);border:2px solid #f4d995}
+.gift-box:before{content:"";position:absolute;left:47px;top:0;width:25px;height:100%;background:linear-gradient(90deg,#f9dfa0,#9b6d25,#f9dfa0)}
+.gift-lid{position:absolute;top:12px;width:137px;height:22px;left:-6px;background:linear-gradient(135deg,#f7db99,#9c6b25);border:2px solid #ffe5a8;z-index:2}
+.bow{position:absolute;top:-27px;left:43px;width:40px;height:35px;border:7px solid #f1d28d;border-radius:50%;transform:rotate(25deg);z-index:3}
+.bow:after{content:"";position:absolute;width:40px;height:35px;border:7px solid #f1d28d;border-radius:50%;left:15px;top:-7px;transform:rotate(65deg)}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-12deg)}50%{transform:translateY(-18px) rotateY(12deg)}}
+section{padding:80px 7%;scroll-margin-top:95px}
+.title{text-align:center;font-size:36px;margin-bottom:14px}
+.subtitle{text-align:center;color:#aaa;margin-bottom:45px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;perspective:1000px}
+.card{
+ background:linear-gradient(145deg,#211a0e,#0d0d0d);
+ border:1px solid #9b783e66;border-radius:14px;padding:30px 22px;
+ text-align:center;transform-style:preserve-3d;
+ transition:transform .25s ease,box-shadow .3s;
+ box-shadow:0 15px 35px #0008;position:relative;
+}
+.card:hover{box-shadow:0 22px 45px #d6ad6030;border-color:var(--gold)}
+.emoji{font-size:43px;margin-bottom:20px;transform:translateZ(35px)}
+.card h3{color:var(--gold);font-size:21px;margin-bottom:13px;transform:translateZ(25px)}
+.card p{color:#aaa;font-size:14px;line-height:1.8;transform:translateZ(15px)}
+#about{background:linear-gradient(120deg,#171108,#090909)}
+.about-text{max-width:800px;text-align:center;margin:auto;color:#bbb;line-height:2}
+.price{font-size:42px;color:var(--gold);font-weight:bold;margin:22px 0;text-shadow:0 0 20px #d6ad6040}
+.package ul{list-style:none;color:#ccc;line-height:2.5;font-size:14px;margin-bottom:20px}
+.package li:before{content:"✦ ";color:var(--gold)}
+.featured{border-color:var(--gold);box-shadow:0 0 35px #d6ad6030}
+.popular{background:var(--gold);color:#080808;padding:7px 15px;border-radius:30px;font-size:11px;font-weight:bold;display:inline-block;margin-bottom:18px}
+.orderbox{max-width:650px;margin:auto;padding:30px;background:linear-gradient(145deg,#1b160c,#090909);border:1px solid #a9813b80;border-radius:15px;box-shadow:0 20px 60px #000}
+input,select,textarea{width:100%;padding:15px;margin:9px 0;background:#080808;color:white;border:1px solid #604a28;border-radius:5px;font-size:15px}
+textarea{height:100px}
+.orderbox .btn{width:100%;font-size:15px;cursor:pointer}
+footer{text-align:center;padding:45px 15px;border-top:1px solid #614b27;color:#888;line-height:2}
+.social{margin:18px 0}
+.social a{color:var(--gold);margin:0 12px}
+.whatsapp{
+ position:fixed;bottom:22px;right:20px;background:#20c76a;color:white;
+ padding:15px 19px;border-radius:40px;font-weight:bold;z-index:30;
+ box-shadow:0 5px 25px #20c76a55;transition:.3s;
+}
+.whatsapp.hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(15px)}
+.particle{position:absolute;width:4px;height:4px;background:#f2d18c;border-radius:50%;box-shadow:0 0 12px #f2d18c;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(50px);opacity:0}20%{opacity:1}100%{transform:translateY(-650px);opacity:0}}
+@media(max-width:650px){
+ header{padding:14px 5%;flex-wrap:wrap;gap:12px}
+ nav{width:100%;justify-content:space-between;gap:5px}
+ nav a{font-size:12px}
+ section{padding:65px 5%}
+ .hero{min-height:650px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GIFTIFY.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#order">Order</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div id="particles"></div>
+<div class="hero-content">
+<div class="tag">✦ THE ART OF PERSONALIZED SURPRISES ✦</div>
+<div class="gift-stage">
+<div class="gift">
+<div class="bow"></div>
+<div class="gift-lid"></div>
+<div class="gift-box"></div>
+</div>
+</div>
+<h1>Your Memories.<br><span>Your Story.</span><br>Your Website.</h1>
+<p>Turn your beautiful memories into extraordinary digital surprises. Personalized birthday, anniversary and love websites made with elegance.</p>
+<a href="#pricing" class="btn">EXPLORE PACKAGES</a>
+<a href="#order" class="btn outline">CREATE YOUR SURPRISE</a>
+</div>
+</section>
+
+<section id="services">
+<h2 class="title">Our <span class="gold">Creations</span></h2>
+<p class="subtitle">Every occasion deserves a magical experience.</p>
+<div class="grid">
+<div class="card tilt"><div class="emoji">🎂</div><h3>Birthday Websites</h3><p>Beautiful birthday websites with photos, wishes and surprises.</p></div>
+<div class="card tilt"><div class="emoji">❤️</div><h3>Anniversary Websites</h3><p>Celebrate your love story with a personalized digital experience.</p></div>
+<div class="card tilt"><div class="emoji">💌</div><h3>Love & Proposal</h3><p>Express your feelings with a beautiful digital surprise.</p></div>
+<div class="card tilt"><div class="emoji">🎁</div><h3>Special Surprises</h3><p>Turn your ideas into a unique website made specially for someone.</p></div>
+</div>
+</section>
+
+<section id="about">
+<h2 class="title">The <span class="gold">Giftify Experience</span></h2>
+<p class="about-text">Every memory deserves to be special. Giftify creates personalized websites that bring your stories, photos and emotions together. Choose your package and let us make your surprise unforgettable.</p>
+</section>
+
+<section id="pricing">
+<h2 class="title">Choose Your <span class="gold">Experience</span></h2>
+<p class="subtitle">Luxury surprises at affordable prices.</p>
+<div class="grid">
+<div class="card tilt package">
+<h3>Basic</h3><div class="price">₹149</div>
+<ul><li>Personalized website</li><li>Beautiful design</li><li>Photo gallery</li><li>Personal message</li><li>Shareable link</li></ul>
+<a href="#order" class="btn">SELECT BASIC</a>
+</div>
+<div class="card tilt package featured">
+<div class="popular">MOST POPULAR</div>
+<h3>Premium</h3><div class="price">₹249</div>
+<ul><li>Everything in Basic</li><li>Premium animations</li><li>Music integration</li><li>Multiple photo sections</li><li>Special effects</li></ul>
+<a href="#order" class="btn">SELECT PREMIUM</a>
+</div>
+<div class="card tilt package">
+<h3>Luxury</h3><div class="price">₹399</div>
+<ul><li>Everything in Premium</li><li>Luxury custom design</li><li>Advanced animations</li><li>Extra personalization</li><li>Exclusive experience</li></ul>
+<a href="#order" class="btn">SELECT LUXURY</a>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="title">How It <span class="gold">Works</span></h2>
+<p class="subtitle">Three simple steps to your special surprise.</p>
+<div class="grid">
+<div class="card tilt"><div class="emoji">01</div><h3>Choose</h3><p>Select your perfect package.</p></div>
+<div class="card tilt"><div class="emoji">02</div><h3>Personalize</h3><p>Share your photos, names and messages.</p></div>
+<div class="card tilt"><div class="emoji">03</div><h3>Celebrate</h3><p>Receive your website link and share the surprise.</p></div>
+</div>
+</section>
+
+<section id="order">
+<h2 class="title">Create Your <span class="gold">Surprise</span></h2>
+<p class="subtitle">Let's make something unforgettable.</p>
+<div class="orderbox">
+<form id="orderForm">
+<input id="customer" placeholder="Your Name" required>
+<input id="phone" type="tel" placeholder="Your WhatsApp Number" required>
+<select id="occasion" required>
+<option value="">Select Occasion</option>
+<option>Birthday</option>
+<option>Anniversary</option>
+<option>Love / Proposal</option>
+<option>Special Surprise</option>
+</select>
+<select id="package" required>
+<option value="">Choose Package</option>
+<option>Basic - ₹149</option>
+<option>Premium - ₹249</option>
+<option>Luxury - ₹399</option>
+</select>
+<textarea id="details" placeholder="Tell us your requirements..."></textarea>
+<button type="submit" class="btn">SEND ORDER ON WHATSAPP</button>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="logo">GIFTIFY.</div>
+<p>Turning Memories Into Websites.</p>
+<div class="social">
+<a href="https://www.instagram.com/giftify.website" target="_blank">Instagram</a>
+<a href="https://www.facebook.com/share/19urwanPkK/" target="_blank">Facebook</a>
+<a href="https://wa.me/918057120579" target="_blank">WhatsApp</a>
+</div>
+<p>© 2026 Giftify Websites. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp" id="waFloat" href="https://wa.me/918057120579" target="_blank">WhatsApp</a>
+
+<script>
+const particles=document.getElementById("particles");
+for(let i=0;i<35;i++){
+ const p=document.createElement("div");
+ p.className="particle";
+ p.style.left=Math.random()*100+"%";
+ p.style.bottom="-10px";
+ p.style.animationDuration=(4+Math.random()*7)+"s";
+ p.style.animationDelay=Math.random()*7+"s";
+ particles.appendChild(p);
+}
+
+document.querySelectorAll(".tilt").forEach(card=>{
+ card.addEventListener("touchmove",e=>{
+  const r=card.getBoundingClientRect();
+  const t=e.touches[0];
+  const x=(t.clientX-r.left)/r.width-.5;
+  const y=(t.clientY-r.top)/r.height-.5;
+  card.style.transform=`perspective(800px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`;
+ },{passive:true});
+ card.addEventListener("touchend",()=>card.style.transform="");
+ card.addEventListener("mousemove",e=>{
+  const r=card.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5;
+  const y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform=`perspective(800px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`;
+ });
+ card.addEventListener("mouseleave",()=>card.style.transform="");
+});
+
+const orderSection=document.getElementById("order");
+const floatButton=document.getElementById("waFloat");
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   floatButton.classList.toggle("hidden",entry.isIntersecting);
+  });
+ },{threshold:0.12});
+ observer.observe(orderSection);
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("customer").value;
+ const phone=document.getElementById("phone").value;
+ const occasion=document.getElementById("occasion").value;
+ const pack=document.getElementById("package").value;
+ const details=document.getElementById("details").value;
+ const message=`Hello Giftify! I want to order a website.
+
+Name: ${name}
+My WhatsApp: ${phone}
+Occasion: ${occasion}
+Package: ${pack}
+Requirements: ${details}`;
+ window.location.href="https://wa.me/918057120579?text="+encodeURIComponent(message);
+});
+</script>
+</body>
+</html>
 
