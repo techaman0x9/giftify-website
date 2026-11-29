@@ -378,7 +378,7 @@ animate();
 const music=$('giftifyMusic');
 const musicBtn=$('musicBtn');
 const prompt=$('musicPrompt');
-music.volume=0.20;
+music.volume=0.10;
 
 function updateMusicButton(){
 musicBtn.textContent=music.paused?'🎵 Music On':'⏸ Music Off';
@@ -386,7 +386,7 @@ musicBtn.textContent=music.paused?'🎵 Music On':'⏸ Music Off';
 
 async function startMusic(){
 try{
-music.volume=0.20;
+music.volume=0.10;
 await music.play();
 prompt.classList.remove('show');
 updateMusicButton();
