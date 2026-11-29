@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -199,7 +200,6 @@ h1{
 <div id="brand">G I F T I F Y</div>
 <button id="replay">↻ REPLAY THE STORY</button>
 
-<!-- PAGE 1 -->
 <section class="page active" id="p1">
  <div class="content">
   <div class="small">A little magic, just for you...</div>
@@ -213,7 +213,6 @@ h1{
  </div>
 </section>
 
-<!-- PAGE 2 -->
 <section class="page" id="p2">
  <div class="content">
   <div class="small">Chapter One</div>
@@ -226,7 +225,6 @@ h1{
  </div>
 </section>
 
-<!-- PAGE 3: PHOTO GALLERY -->
 <section class="page" id="p3">
  <div class="content">
   <div class="small">Chapter Two</div>
@@ -234,42 +232,28 @@ h1{
   <p class="desc">Four little pictures, a thousand beautiful memories.</p>
 
   <div class="gallery">
-
    <div>
-    <div class="art">
-     <img src="photo1.jpg" alt="Our Memory 1">
-    </div>
+    <div class="art"><img src="photo1.jpg" alt="Our Memory 1"></div>
     <div class="caption">A beautiful beginning</div>
    </div>
-
    <div>
-    <div class="art">
-     <img src="photo2.jpg" alt="Our Memory 2">
-    </div>
+    <div class="art"><img src="photo2.jpg" alt="Our Memory 2"></div>
     <div class="caption">My cutest happiness</div>
    </div>
-
    <div>
-    <div class="art">
-     <img src="photo3.jpg" alt="Our Memory 3">
-    </div>
+    <div class="art"><img src="photo3.jpg" alt="Our Memory 3"></div>
     <div class="caption">A heart full of love</div>
    </div>
-
    <div>
-    <div class="art">
-     <img src="photo4.jpg" alt="Our Memory 4">
-    </div>
+    <div class="art"><img src="photo4.jpg" alt="Our Memory 4"></div>
     <div class="caption">My favourite magic</div>
    </div>
-
   </div>
 
   <button class="btn" onclick="next(4)">CONTINUE</button>
  </div>
 </section>
 
-<!-- PAGE 4 -->
 <section class="page" id="p4">
  <div class="content">
   <div class="small">Chapter Three</div>
@@ -279,7 +263,6 @@ h1{
  </div>
 </section>
 
-<!-- PAGE 5 -->
 <section class="page" id="p5">
  <div class="content">
   <div class="small">Chapter Four</div>
@@ -300,7 +283,6 @@ h1{
  </div>
 </section>
 
-<!-- PAGE 6 -->
 <section class="page" id="p6">
  <div class="content">
   <div class="small">Chapter Five</div>
@@ -317,7 +299,6 @@ h1{
 </section>
 
 <script>
-
 /* PERSONAL DETAILS */
 const YOUR_NAME = "Aman";
 const HER_NAME = "Tamanna";
@@ -439,9 +420,9 @@ function createHeart(){
  setTimeout(()=>h.remove(),5000);
 }
 
-/* BACKGROUND PARTICLES */
+/* BACKGROUND PARTICLES - FIXED */
 const canvas=document.getElementById("particles");
-const ctx=canvas.getContext("3d");
+const ctx=canvas.getContext("2d");
 let stars=[];
 
 function resize(){
@@ -476,13 +457,16 @@ function draw(){
 }
 draw();
 
-/* REAL SONG */
+/* REAL SONG - VOLUME 5% */
 const music=document.getElementById("bgMusic");
 const musicBtn=document.getElementById("music");
+
+music.volume=0.05;
 
 musicBtn.onclick=async()=>{
  if(music.paused){
   try{
+   music.volume=0.05;
    await music.play();
    musicBtn.textContent="Ⅱ";
   }catch(error){
@@ -494,7 +478,12 @@ musicBtn.onclick=async()=>{
  }
 };
 
-music.addEventListener("ended",()=>{
+music.addEventListener("play",()=>{
+ music.volume=0.05;
+ musicBtn.textContent="Ⅱ";
+});
+
+music.addEventListener("pause",()=>{
  musicBtn.textContent="♫";
 });
 
@@ -525,7 +514,7 @@ document.getElementById("replay").onclick=()=>{
  current=1;
  document.getElementById("p1").classList.add("active");
 };
-
 </script>
+
 </body>
 </html>
