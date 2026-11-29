@@ -93,17 +93,21 @@ h1{
  letter-spacing:5px;color:#d4af6a88;z-index:4
 }
 .gallery{
- display:grid;grid-template-columns:1fr 1fr;
+ display:grid;
+ grid-template-columns:1fr 1fr;
  gap:16px;margin-top:25px
 }
 .art{
- height:150px;border:1px solid #d4af6a88;
- border-radius:12px;
+ height:150px;width:100%;
+ border:1px solid #d4af6a88;
+ border-radius:12px;overflow:hidden;
  background:linear-gradient(145deg,#531222,#18070d);
- display:flex;align-items:center;justify-content:center;
- font-size:65px;
  box-shadow:0 12px 35px #0008;
  transition:.4s
+}
+.art img{
+ width:100%;height:100%;
+ object-fit:cover;display:block
 }
 .art:hover{transform:translateY(-7px) scale(1.03)}
 .caption{
@@ -186,7 +190,6 @@ h1{
 <div class="glow"></div>
 <canvas id="particles"></canvas>
 
-<!-- REAL SONG -->
 <audio id="bgMusic" loop preload="auto">
  <source src="song.mp3" type="audio/mpeg">
 </audio>
@@ -224,30 +227,43 @@ h1{
  </div>
 </section>
 
-<!-- PAGE 3 -->
+<!-- PAGE 3: PHOTO GALLERY -->
 <section class="page" id="p3">
  <div class="content">
   <div class="small">Chapter Two</div>
   <h1>Our Little World</h1>
-  <p class="desc">Four little symbols for a love that deserves a thousand memories.</p>
+  <p class="desc">Four little pictures, a thousand beautiful memories.</p>
 
   <div class="gallery">
+
    <div>
-    <div class="art">🌹</div>
+    <div class="art">
+     <img src="photo1.jpg" alt="Our Memory 1">
+    </div>
     <div class="caption">A beautiful beginning</div>
    </div>
+
    <div>
-    <div class="art">🧸</div>
+    <div class="art">
+     <img src="photo2.jpg" alt="Our Memory 2">
+    </div>
     <div class="caption">My cutest happiness</div>
    </div>
+
    <div>
-    <div class="art">💗</div>
+    <div class="art">
+     <img src="photo3.jpg" alt="Our Memory 3">
+    </div>
     <div class="caption">A heart full of love</div>
    </div>
+
    <div>
-    <div class="art">✨</div>
+    <div class="art">
+     <img src="photo4.jpg" alt="Our Memory 4">
+    </div>
     <div class="caption">My favourite magic</div>
    </div>
+
   </div>
 
   <button class="btn" onclick="next(4)">CONTINUE</button>
@@ -461,7 +477,7 @@ function draw(){
 }
 draw();
 
-/* REAL SONG: ISHQ BUL AAVA */
+/* REAL SONG */
 const music=document.getElementById("bgMusic");
 const musicBtn=document.getElementById("music");
 
